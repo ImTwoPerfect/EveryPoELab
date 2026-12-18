@@ -1,0 +1,255 @@
+:root{
+	--deep:#101a17;
+	--patina:#22362f;
+	--bronze:#a8713c;
+	--gold:#e8c06a;
+	--ink:#e9e2d0;
+	--muted:#9fb3a6;
+	--bottomlegend:#96FFA0;
+}
+
+body{
+	margin:0;
+	padding:16px;
+	background:var(--deep);
+	color:var(--ink);
+	font:16px/1.5 Alegreya,Georgia,serif;
+	color-scheme:dark
+}
+
+main{
+	max-width:1460px;
+	margin:auto
+
+}
+body{
+	background-image: url('../images/background.png');
+	background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+	
+.board{
+	display:grid;
+	grid-template-columns:minmax(0,1fr) 260px;
+	gap:8px;
+	align-items:start
+
+}
+
+header{
+	grid-column:1/-1;
+	display:grid;
+	grid-template-columns:1fr auto 1fr;
+	align-items:center;
+	padding:0 16px;
+	background:#08100e;
+	border:12px solid;
+	border-image:url(../img/panel.png) 30 40 28 40/12px
+}
+
+header span{
+	font:400 1.4rem "Marcellus SC",Georgia,serif;
+	color:var(--gold)
+}
+
+.utc-countdown {
+    text-align: center;
+    border: 1px solid #4a4a36;
+    font-size: 1rem;
+    background-color: #000;
+    padding: 2vh;
+	margin-bottom: 12px;
+}
+
+.utc-countdown span {
+    opacity: 0.8;
+}
+
+.utc-countdown strong {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+}
+.box{
+	background:#000;
+	border:16px solid;
+	border-image:url(../img/panel.png) 30 40 28 40/16px;
+	padding:8px 16px
+}
+.box h2{
+	font-size:1.1rem;
+	text-decoration:underline;
+	margin:12px 0 6px
+}
+.box h2:first-child{
+	margin-top:0
+}
+
+.box ol{
+	padding-left:20px;
+	margin:6px 0
+}
+
+#side{
+	grid-row:2/span 2;
+	grid-column:2
+}
+#notes{
+	grid-column:1
+}
+
+h1{
+	font:400 1.6rem/2 "Marcellus SC",Georgia,serif;
+	margin:0
+}
+
+nav{
+	display:flex;
+	flex-wrap:wrap;
+	gap:8px;
+	justify-self:end;
+	justify-content:center;
+	align-items:center
+}
+
+button,input{
+	font:inherit;
+	color:var(--ink);
+	background:var(--patina);
+	border:1px solid var(--bronze);
+	border-radius:3px;
+	padding:6px 14px
+}
+
+button{
+	cursor:pointer
+}
+
+button[aria-pressed=true]{
+	background:var(--bronze);
+	color:#fff
+}
+
+.tiers{
+	display:flex;
+	gap:16px;
+	padding:10px 24px;
+	margin-bottom:4px;
+}
+
+.tiers button{
+	flex:auto;
+	display:flex;
+	align-items:center;
+	gap:12px;
+	padding:6px 12px;
+	border:3px solid var(--bronze);
+	border-radius:8px;
+	font:400 2.2rem/1 "Marcellus SC",Georgia,serif
+}
+
+.tiers img{
+	width:50px;
+	height:50px
+}
+
+.scroll{
+	overflow-x:auto
+}
+
+svg{
+	display:block;
+	width:100%;
+	min-width:760px
+
+}
+.room{
+	cursor:pointer;
+	outline:none
+}
+
+.room:hover image,.room:focus image{
+	filter:brightness(1.35) drop-shadow(0 0 6px #e8c06a)
+}
+
+.num{
+	font:700 14px Alegreya,Georgia,serif;
+	fill:#fff;
+	stroke:#000;
+	stroke-width:3px;
+	paint-order:stroke;
+	text-anchor:middle
+}
+
+#tip{
+	position:fixed;
+	z-index:2;
+	width:280px;
+	box-sizing:border-box;
+	padding:10px 14px;
+	background:#0b1311f5;
+	border:1px solid var(--bronze);
+	box-shadow:0 8px 24px #000;
+	pointer-events:none;
+	font-size:15px
+}
+#tip h2{
+	font:400 1.15rem "Marcellus SC",Georgia,serif;
+	color:var(--gold);
+	margin:0
+}
+
+#tip h3{
+	font-size:15px;
+	margin:8px 0 0;
+	color:var(--muted)
+}
+
+#tip ul{
+	margin:0;
+	padding-left:18px
+}
+
+#tip small{
+	color:var(--muted);
+	overflow-wrap:anywhere
+}
+
+p{
+	color:var(--bottomlegend);
+	max-width:140ch;
+	background-color: black;
+}
+
+@media(max-width:900px){
+	header{
+		grid-template-columns:1fr;
+		justify-items:center;
+		padding:8px
+	}
+	nav{
+		justify-self:center
+	}
+	.tiers{
+		display:grid;
+		grid-template-columns:1fr 1fr;
+		gap:8px;
+		padding:8px
+	}
+	.tiers button{
+		font-size:1.2rem;
+		gap:6px;
+		padding:4px 6px
+	}
+	.tiers img{
+		width:32px;
+		height:32px
+	}
+	.board{
+		display:block
+	}.board>*{
+			margin-bottom:8px
+	}
+}

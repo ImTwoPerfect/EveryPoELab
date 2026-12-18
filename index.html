@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>EveryPoELab</title>
+ <link rel="icon" type="image/x-icon" href="icons/icon.ico">
+ <link href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
+ <link href="css/style.css" rel="stylesheet">
+ <script src="js/countdown.js" defer></script>
+</head>
+<body>
+ <main>
+  <div class="utc-countdown">
+   <span>Countdown to daily lab reset:</span>
+   <strong id="utcTimer">00:00:00</strong>
+  </div>
+  <div class="tiers" id="tiers"></div>
+  <div class="board">
+   <header>
+    <h1 id="title"></h1>
+    <span>Labyrinth map</span>
+    <nav>
+     <button id="prev" aria-label="Previous day">&lsaquo;</button>
+     <input id="date" type="date" aria-label="Day (UTC)">
+     <button id="next" aria-label="Next day">&rsaquo;</button>
+     <button id="today">Today</button>
+    </nav>
+   </header>
+   <div class="scroll"><svg id="map" viewBox="0 0 1188 400" role="group" aria-label="Labyrinth map"></svg></div>
+    <aside id="side" class="box"></aside>
+    <section id="notes" class="box"></section>
+   </div>
+  <p>Hover, tap or tab to a room to see its details. Blue lines are connections, yellow is a fastest route to the last Izaro, and dashed lines are secret passages. Days change at midnight UTC.</p>
+ </main>
+<div id="tip" role="tooltip" hidden></div>
+<script src="lab-data.js"></script>
+<script src="map.js"></script>
+</body>
+</html>
